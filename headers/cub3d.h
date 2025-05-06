@@ -41,5 +41,5 @@ void    verfiy_interior(char **av);
 int     on_file(char *filename);
 char	*get_next_line(int fd);
 int		file_exists(char *filename);
-void verfiy_line(char *line);
+void verfiy_line(char *line, char *text);
 #endif

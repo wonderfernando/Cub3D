@@ -1,5 +1,16 @@
 #include "cub3d.h"
 
+char *remove_newline(char *str)
+{
+    int len = strlen(str);
+
+    if (len > 0 && str[len - 1] == '\n')
+    {
+        str[len - 1] = '\0';
+    }
+    return str;
+}
+
 void verify_path_textura(char *av)
 {
     char **path;
@@ -18,14 +29,14 @@ void verify_path_textura(char *av)
     close(on_file(av));
 }
 
-void verfiy_line(char *line)
+void verfiy_line(char *line, char *text)
 {
     char *str;
 
     str = line;
     while (ft_isspace(*str))
         str++;
-    if (ft_strncmp(str, "NO ", 3) == 0)
+    if (ft_strncmp(str, text, 3) == 0)
     {
         str += 2;
         while (ft_isspace(*str)) str++;
@@ -35,22 +46,24 @@ void verfiy_line(char *line)
             free(str);
             exit(1);
         }
-        if (!file_exists(ft_strrchr(str, '\n')))
+
+        if (!file_exists(remove_newline(str)))
         {
             printf("not found %s\n", str);
         }
 
-        init_data()->north = (char *)malloc(ft_strlen(str) + 1);
+        init_data()->north = (char *)malloc(ft_strlen(remove_newline(str)) + 1);
         if (!init_data()->north)
-            verify_path_textura(str);
-        init_cub()->data.north = (char *)malloc(ft_strlen(str) + 1);
+            verify_path_textura(remove_newline(str));
+        init_cub()->data.north = (char *)malloc(ft_strlen(remove_newline(str)) + 1);
         if (!init_cub()->data.north)
         {
-            printf("ERROR: Falha ao alocar memória para o caminho de 'NO'.\n");
+            printf("ERROR: Falha ao alocar memória para o caminho de '%s'.\n", text);
             free(line);
             exit(1);
         }
-        printf("Caminho para 'NO': %s\n", init_data()->north);
+        ft_strcpy(init_data()->north, remove_newline(str));
+        printf("Caminho para '%s': %s\n",text, init_data()->north);
     }
 }
 
@@ -71,7 +84,10 @@ void verfiy_interior(char **av)
         }
         if (line[0] == '\n')
             continue;
-        verfiy_line(line);
+        verfiy_line(line, "NO ");
+        verfiy_line(line, "SO ");
+        verfiy_line(line, "WE ");
+        verfiy_line(line, "EA ");
         free(line);
     }
     close(fd);
