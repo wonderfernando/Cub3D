@@ -8,7 +8,7 @@ char *remove_newline(char *str)
     {
         str[len - 1] = '\0';
     }
-    return str;
+    return (str);
 }
 
 void verify_path_textura(char *av)
@@ -18,14 +18,15 @@ void verify_path_textura(char *av)
     path = ft_split(av, '.');
     if (vetor_length(path) > 2)
     {
-        printf("ERROR: CAMINHO DE TEXTURA INVÁLIDA: %s\n", av);
-        exit(1);
+        free_split(path);
+        print_error("CAMINHO DE TEXTURA INVÁLIDO!", av);
     }
     if (ft_strncmp(path[vetor_length(path) - 1], "xpm", 3) != 0)
     {
-        printf("ERROR: EXTENSÃO INVÁLIDA: %s\n", av);
-        exit(1);
+        free_split(path);
+        print_error("EXTENSÃO INVÁLIDA!", av);
     }
+    free_split(path);
     close(on_file(av));
 }
 
@@ -41,29 +42,21 @@ void verfiy_line(char *line, char *text)
         str += 2;
         while (ft_isspace(*str)) str++;
         if (*str == '\0')
-        {
-            printf("ERROR: CAMINHO INVÁLIDO!\n");
-            free(str);
-            exit(1);
-        }
-
+            print_error("CAMINHO INVÁLIDO!", remove_newline(str));
         if (!file_exists(remove_newline(str)))
-        {
-            printf("not found %s\n", str);
-        }
-
-        init_data()->north = (char *)malloc(ft_strlen(remove_newline(str)) + 1);
-        if (!init_data()->north)
-            verify_path_textura(remove_newline(str));
+            print_error("CAMINHO NÃO ENCONTRADO!", remove_newline(str));
         init_cub()->data.north = (char *)malloc(ft_strlen(remove_newline(str)) + 1);
         if (!init_cub()->data.north)
         {
             printf("ERROR: Falha ao alocar memória para o caminho de '%s'.\n", text);
             free(line);
+            free_utils();
             exit(1);
         }
-        ft_strcpy(init_data()->north, remove_newline(str));
-        printf("Caminho para '%s': %s\n",text, init_data()->north);
+        if (!init_cub()->data.north)
+            verify_path_textura(remove_newline(str));
+        ft_strcpy(init_cub()->data.north, remove_newline(str));
+        printf("Caminho para '%s': %s\n",text, init_cub()->data.north);
     }
 }
 
@@ -72,13 +65,16 @@ void verfiy_interior(char **av)
     int fd;
     char *line;
 
+
     fd = on_file(av[1]);
+    init_cub()->data.fd = fd;
     while ((line = get_next_line(fd)) != NULL)
     {
         if (ft_strchr(line, '\t') != NULL)
         {
-            free(line);
             printf("ERROR: MAPA INVÁLIDO, CARACTER \\t");
+            free(line);
+            free_utils();
             close(fd);
             exit(1);
         }
@@ -88,6 +84,7 @@ void verfiy_interior(char **av)
         verfiy_line(line, "SO ");
         verfiy_line(line, "WE ");
         verfiy_line(line, "EA ");
+       
         free(line);
     }
     close(fd);
