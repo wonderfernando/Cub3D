@@ -79,7 +79,10 @@ void verfiy_interior(char **av)
             exit(1);
         }
         if (line[0] == '\n')
+        {
+            free(line);
             continue;
+        }
         verfiy_line(line, "NO ");
         verfiy_line(line, "SO ");
         verfiy_line(line, "WE ");
