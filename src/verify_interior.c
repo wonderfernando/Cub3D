@@ -30,6 +30,91 @@ void verify_path_textura(char *av)
     close(on_file(av));
 }
 
+void fill_rgb(int value, int i, char *text)
+{
+	if (ft_strncmp(text, "F ", 2) == 0)
+		init_cub()->data.floor_color[i] = value;
+	else if (ft_strncmp(text, "C ", 2) == 0)
+		init_cub()->data.ceiling_color[i] = value;
+}
+
+char *verfiy_number(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == ' ')
+		{
+			i++;
+			continue;
+		}
+		if (!ft_isdigit(str[i]))
+			print_error("VALORES RGB INVÁLIDOS!", str);
+		i++;
+	}
+	return (str);
+}
+
+void verify_rgb(char *str, char *text)
+{
+	char **split;
+	int i;
+
+	split = ft_split(str, ',');
+	if (vetor_length(split) != 3 || count_char(str, ',') != 2)
+	{
+		free_split(split);
+		print_error("VALORES RGB INVÁLIDOS!", str);
+	}
+	i = 0;
+	while (split[i])
+	{
+		if ((ft_atoi(verfiy_number(split[i])) < 0 || ft_atoi(verfiy_number(split[i])) > 255))
+		{
+			free_split(split);
+			print_error("VALORES RGB INVÁLIDOS!", str);
+		}
+		fill_rgb(ft_atoi(split[i]), i, text);
+		i++;
+	}
+	free_split(split);
+}
+
+char    *deci_orint(char *str, char *text,char *line)
+{
+    char *tmp = NULL;
+
+    tmp = ft_strdup(remove_newline(str));
+    if (!tmp)
+    {
+        printf("ERROR: Falha ao alocar memória para o caminho de '%s'.\n", text);
+        free(line);
+        free_utils();
+        exit(1);
+    }
+    printf("Caminho para '%s': %s\n",text, tmp);
+    return (tmp);
+}
+
+void verfiy_line_c_f(char *line, char *text)
+{
+    char *str;
+
+    str = line;
+    while (ft_isspace(*str))
+        str++;
+    if (ft_strncmp(str, text, 2) == 0)
+    {
+        str += 2;
+        while (ft_isspace(*str)) str++;
+        if (*str == '\0')
+            print_error("CAMINHO INVÁLIDO!", remove_newline(str));
+		verify_rgb(remove_newline(str), text);
+    }
+}
+
 void verfiy_line(char *line, char *text)
 {
     char *str;
@@ -45,18 +130,15 @@ void verfiy_line(char *line, char *text)
             print_error("CAMINHO INVÁLIDO!", remove_newline(str));
         if (!file_exists(remove_newline(str)))
             print_error("CAMINHO NÃO ENCONTRADO!", remove_newline(str));
-        init_cub()->data.north = (char *)malloc(ft_strlen(remove_newline(str)) + 1);
-        if (!init_cub()->data.north)
-        {
-            printf("ERROR: Falha ao alocar memória para o caminho de '%s'.\n", text);
-            free(line);
-            free_utils();
-            exit(1);
-        }
-        if (!init_cub()->data.north)
-            verify_path_textura(remove_newline(str));
-        ft_strcpy(init_cub()->data.north, remove_newline(str));
-        printf("Caminho para '%s': %s\n",text, init_cub()->data.north);
+        verify_path_textura(remove_newline(str));
+        if (ft_strncmp(text, "NO ", 3) == 0)
+            init_cub()->data.north = deci_orint(str, text, line);
+        else if (ft_strncmp(text, "SO ", 3) == 0)
+            init_cub()->data.south = deci_orint(str, text, line);
+        else if (ft_strncmp(text, "WE ", 3) == 0)
+            init_cub()->data.west = deci_orint(str, text, line);
+        else if (ft_strncmp(text, "EA ", 3) == 0)
+            init_cub()->data.east = deci_orint(str, text, line);
     }
 }
 
@@ -65,14 +147,13 @@ void verfiy_interior(char **av)
     int fd;
     char *line;
 
-
     fd = on_file(av[1]);
     init_cub()->data.fd = fd;
     while ((line = get_next_line(fd)) != NULL)
     {
-        if (ft_strchr(line, '\t') != NULL)
+        if (ft_strchr(remove_newline(line), '\t') != NULL)
         {
-            printf("ERROR: MAPA INVÁLIDO, CARACTER \\t");
+            printf("ERROR: MAPA INVÁLIDO, CARACTER \\t \n");
             free(line);
             free_utils();
             close(fd);
@@ -87,7 +168,9 @@ void verfiy_interior(char **av)
         verfiy_line(line, "SO ");
         verfiy_line(line, "WE ");
         verfiy_line(line, "EA ");
-       
+        verfiy_line_c_f(line, "F ");
+        verfiy_line_c_f(line, "C ");
+
         free(line);
     }
     close(fd);
