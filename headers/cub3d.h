@@ -30,6 +30,7 @@ typedef struct s_cub
 {
     t_map   map;
     t_data  data;
+    char    *line;
 }   t_cub;
 
 t_cub  *init_cub(void);
@@ -47,4 +48,6 @@ void free_utils(void);
 void print_error(char *message, char *filename);
 char    *deci_orint(char *str, char *text,char *line);
 int	count_char(const char *str, char c);
+int have_space_in_rgb(char **split);
+int check_range_rgb(char **split, char *text);
 #endif

@@ -26,7 +26,10 @@ void free_utils(void)
 void print_error(char *message, char *filename)
 {
     if (filename)
+    {
         printf("ERROR: %s: %s\n", filename, message);
+        free(filename);
+    }
     else
         printf("ERROR: %s\n", message);
     free_utils();
