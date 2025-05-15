@@ -210,7 +210,9 @@ void check_tabs(int fd)
 		if (ft_strchr(remove_newline(line), '\t') != NULL)
 		{
 			printf("ERROR: MAPA INVÁLIDO, CARACTER \\t \n");
-			free_line(line);
+			close(fd);
+			free(line);
+			exit(1);
 		}
 		free(line);
 	}
@@ -250,6 +252,7 @@ void load_lines(char *line)
 	verfiy_line_c_f(line, "F ");
 	verfiy_line_c_f(line, "C ");
 }
+
 
 void verfiy_interior(char **av)
 {
