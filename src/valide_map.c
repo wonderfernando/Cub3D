@@ -1,15 +1,110 @@
 #include "cub3d.h"
 
-int valid_begin_end(char *str)
+int valid_begin_end_line(char *str)
 {
     int i;
 
     i = 0;
     while (str[i])
     {
-        if (str[i] != ' ' || str[i] != '1')
+        if (str[i] != ' ' && str[i] != '1')
+        {
+            printf("lod %d", i);
+            return (0);
+        }
+        i++;
+    } 
+    return (1);
+}
+
+int valid_begin_end_str(char *str)
+{
+    if (str[0] != '1' || str[ft_strlen(str)] != '1')
+        return (0);
+    return (1);
+
+}
+
+int is_carcter_valid(char c)
+{
+    if (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
+        return (1);
+    return (0);
+}
+int valid_caract_line(char *str)
+{
+    int i;
+
+    i = 0;
+    while (str[i])
+    {
+        if (str[i] != ' ' && str[i] != '1' && !is_carcter_valid(str[i]))
             return (0);
         i++;
     } 
     return (1);
+}
+
+void verfiy_space(int i, int j)
+{
+    if (init_cub()->map.map[i - 1][j] == ' ')
+    {
+        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA1 \n", init_cub()->map.map[i -1]);
+        exit(1);
+    }
+    if (init_cub()->map.map[i + 1][j] == ' ')
+    {
+        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA2 \n", init_cub()->map.map[i + 1]);
+        exit(1);
+    }
+    if (init_cub()->map.map[i][j - 1] == ' ')
+    {
+        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA3 \n", init_cub()->map.map[i]);
+        exit(1);
+    }
+    if (init_cub()->map.map[i][j + 1] == ' ')
+    {
+        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA4 \n", init_cub()->map.map[i]);
+        exit(1);
+    }
+}
+
+
+void    validate_map(void)
+{
+    int i;
+    int j;
+
+    i = 1;
+    if (!valid_begin_end_line(init_cub()->map.map[0]))
+    {
+        print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO1 \n", init_cub()->map.map[0]);
+        exit(1);
+    }
+    if (!valid_begin_end_line(init_cub()->map.map[init_cub()->map.height - 1]))
+    {
+        print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO2 \n", init_cub()->map.map[init_cub()->map.height - 1]);
+        exit(1);
+    }
+    while (i < (init_cub()->map.height - 1))
+    {
+        j = 0;
+        if (!valid_caract_line(init_cub()->map.map[i]))
+        {
+            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO3 \n", init_cub()->map.map[i]);
+            exit(1);
+        }
+        /*if (!valid_begin_end_str(init_cub()->map.map[i]))
+        {
+            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO NO INICIO OU FIM DA STRING \n", init_cub()->map.map[i]);
+            exit(1);
+        }*/
+       while (init_cub()->map.map[i][j] != '\0')
+       {
+            if (is_carcter_valid(init_cub()->map.map[i][j]))
+                verfiy_space(i, j);
+            j++;
+        }
+        i++;
+    }
 }

@@ -39,7 +39,7 @@ void print_error(const char *message, char *filename)
         printf("ERROR: %s\n", message);
 }
 
-int validate_map(void)
+/*int validate_map(void)
 {
     int i = 0;
     while (init_cub()->map.map[i] != NULL)
@@ -53,7 +53,7 @@ int validate_map(void)
         i++;
     }
     return 1;
-}
+}*/
 
 void print_cub(void)
 {

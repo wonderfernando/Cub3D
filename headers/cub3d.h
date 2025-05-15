@@ -53,6 +53,6 @@ int check_range_rgb(char **split, char *text);
 void free_line(char  *line);
 void print_cub(void);
 int is_map_line(const char *line);
-int validate_map(void);
+void validate_map(void);
 char	*ft_strnew_space(int size);
 #endif

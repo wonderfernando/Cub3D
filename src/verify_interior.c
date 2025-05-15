@@ -288,6 +288,6 @@ void verfiy_interior(char **av)
 		}
 		free(line);
 	}
-	
 	close(fd);
+	validate_map();
 }
