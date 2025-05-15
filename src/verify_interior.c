@@ -148,6 +148,27 @@ char *deci_orint(char *str, char *text, char *line)
 	return (tmp);
 }
 
+void check_duplicate_1(char *line, int val[])
+{
+	int	i;
+	int count_c;
+
+	i = 0;
+	count_c = 0;
+	while (i < 3)
+	{
+		if (val[i] > 0)
+			count_c++;
+		i++;
+	}
+	if (count_c < 3)
+	{
+		print_error("VALOR RGB DUPLICADO!", remove_newline(line));
+		free_line(line);
+	}
+	
+}
+
 void verfiy_line_c_f(char *line, char *text)
 {
 	char *str;
@@ -157,6 +178,10 @@ void verfiy_line_c_f(char *line, char *text)
 		str++;
 	if (ft_strncmp(str, text, 2) == 0)
 	{
+		if (ft_strncmp(text, "C ", 2))
+			check_duplicate_1(line, init_cub()->data.ceiling_color);
+		if (ft_strncmp(text, "F ", 2))
+			check_duplicate_1(line, init_cub()->data.floor_color);
 		str += 2;
 		while (ft_isspace(*str))
 			str++;

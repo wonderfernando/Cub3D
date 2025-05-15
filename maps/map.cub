@@ -2,12 +2,12 @@
 
 
 WE     ./textures/jesus.xpm
-WE     ./textures/jesus.xpm
+
 EA   ./textures/maria.xpm
 
  F    255 ,248 ,220
 SO   ./textures/pedronolasco.xpm
-
+ F    255 ,248 ,220
 
 C 125,206,200
 
