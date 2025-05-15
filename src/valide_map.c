@@ -17,14 +17,6 @@ int valid_begin_end_line(char *str)
     return (1);
 }
 
-int valid_begin_end_str(char *str)
-{
-    if (str[0] != '1' || str[ft_strlen(str)] != '1')
-        return (0);
-    return (1);
-}
-
-
 int is_player_caracter(char c)
 {
     if (c == 'N' || c == 'S' || c == 'E' || c == 'W')
@@ -55,52 +47,42 @@ int valid_caract_line(char *str)
 void verfiy_space(int i, int j)
 {
     if (init_cub()->map.map[i - 1][j] == ' ')
-    {
-        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA1 \n", init_cub()->map.map[i - 1]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA \n", init_cub()->map.map[i - 1]);
     if (init_cub()->map.map[i + 1][j] == ' ')
-    {
-        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA2 \n", init_cub()->map.map[i + 1]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA \n", init_cub()->map.map[i + 1]);
     if (init_cub()->map.map[i][j - 1] == ' ')
-    {
-        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA3 \n", init_cub()->map.map[i]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA \n", init_cub()->map.map[i]);
     if (init_cub()->map.map[i][j + 1] == ' ')
-    {
-        print_error("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA4 \n", init_cub()->map.map[i]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, TEM ESPACO ONDE NAO DEVIA \n", init_cub()->map.map[i]);
 }
 
 void is_valid_player(char **map)
 {
-    int	i;
-	int	j;
-	int	found;
+    int i;
+    int j;
+    int found;
 
-	i = 0;
-	found = 0;
-	while (map[i])
-	{
-		j = 0;
-		while (map[i][j])
-		{
-			if (is_player_caracter(map[i][j]))
-				found++;
-			j++;
-		}
-		i++;
-	}
-	if (found > 1 || found == 0	)
-	{
-		print_error("DEVE TER UM PLAYER!", NULL);
-		exit(1);
-	}
-	
+    i = 0;
+    found = 0;
+    while (map[i])
+    {
+        j = 0;
+        while (map[i][j])
+        {
+            if (is_player_caracter(map[i][j]))
+                found++;
+            j++;
+        }
+        i++;
+    }
+    if (found > 1 || found == 0)
+        ft_error_exit("DEVE TER UM PLAYER!", NULL);
+}
+void ft_error_exit(char *str, char *line)
+{
+    print_error(str, line);
+    free_utils();
+    exit(1);
 }
 
 void validate_map(void)
@@ -110,28 +92,14 @@ void validate_map(void)
 
     i = 1;
     if (!valid_begin_end_line(init_cub()->map.map[0]))
-    {
-        print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO1 \n", init_cub()->map.map[0]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO1 \n", init_cub()->map.map[0]);
     if (!valid_begin_end_line(init_cub()->map.map[init_cub()->map.height - 1]))
-    {
-        print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO2 \n", init_cub()->map.map[init_cub()->map.height - 1]);
-        exit(1);
-    }
+        ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO2 \n", init_cub()->map.map[init_cub()->map.height - 1]);
     while (i < (init_cub()->map.height - 1))
     {
         j = 0;
         if (!valid_caract_line(init_cub()->map.map[i]))
-        {
-            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO3 \n", init_cub()->map.map[i]);
-            exit(1);
-        }
-        /*if (!valid_begin_end_str(init_cub()->map.map[i]))
-        {
-            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO NO INICIO OU FIM DA STRING \n", init_cub()->map.map[i]);
-            exit(1);
-        }*/
+            ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO3 \n", init_cub()->map.map[i]);
         while (init_cub()->map.map[i][j] != '\0')
         {
             if (is_carcter_valid(init_cub()->map.map[i][j]))
@@ -140,5 +108,5 @@ void validate_map(void)
         }
         i++;
     }
-	is_valid_player(init_cub()->map.map);
+    is_valid_player(init_cub()->map.map);
 }

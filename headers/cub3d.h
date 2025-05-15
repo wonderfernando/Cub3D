@@ -55,4 +55,5 @@ void print_cub(void);
 int is_map_line(const char *line);
 void validate_map(void);
 char	*ft_strnew_space(int size);
+void ft_error_exit(char *str, char *line);
 #endif

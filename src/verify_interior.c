@@ -167,6 +167,16 @@ void verfiy_line_c_f(char *line, char *text)
 	}
 }
 
+void check_duplicate(char *str, char *text, char *line, char **orie)
+{
+	if (*orie)
+	{
+		print_error("TEXTURA DUPLICADA!", remove_newline(line));
+		free_line(line);
+	}
+	else
+		*orie = deci_orint(str, text, line);
+}
 void verfiy_line(char *line, char *text)
 {
 	char *str;
@@ -186,35 +196,45 @@ void verfiy_line(char *line, char *text)
 		}
 		if (!file_exists(remove_newline(str)))
 		{
-			print_error("CAMINHO DA TEXTURA NÃO ENCONTRADO!", remove_newline(str));
+			print_error("TEXTURA NÃO ENCONTRADO!", remove_newline(str));
 			free_line(line);
 		}
 		verify_path_textura(remove_newline(str), line);
 		if (ft_strncmp(text, "NO ", 3) == 0)
-			init_cub()->data.north = deci_orint(str, text, line);
+			check_duplicate(str, text, line, &init_cub()->data.north);
 		else if (ft_strncmp(text, "SO ", 3) == 0)
-			init_cub()->data.south = deci_orint(str, text, line);
+			check_duplicate(str, text, line, &init_cub()->data.south);
 		else if (ft_strncmp(text, "WE ", 3) == 0)
-			init_cub()->data.west = deci_orint(str, text, line);
+			check_duplicate(str, text, line, &init_cub()->data.west);
 		else if (ft_strncmp(text, "EA ", 3) == 0)
-			init_cub()->data.east = deci_orint(str, text, line);
+			check_duplicate(str, text, line, &init_cub()->data.east);
 	}
 }
 
 void check_tabs(int fd)
 {
 	char *line;
+	int count_line;
 
+	count_line = 0;
+	line = NULL;
 	while ((line = get_next_line(fd)) != NULL)
 	{
 		if (ft_strchr(remove_newline(line), '\t') != NULL)
 		{
-			printf("ERROR: MAPA INVÁLIDO, CARACTER \\t \n");
+			printf("ERROR: MAPA INVÁLIDO, CARACTER\n");
 			close(fd);
 			free(line);
 			exit(1);
 		}
 		free(line);
+		count_line = 1;
+	}
+	if (!count_line)
+	{
+		close(fd);
+		print_error("MAPA VAZIO\n", NULL);
+		exit(1);
 	}
 	close(fd);
 }
@@ -240,9 +260,6 @@ int map_size(int fd)
 	return i;
 }
 
-
-
-
 void load_lines(char *line)
 {
 	verfiy_line(line, "NO ");
@@ -252,7 +269,6 @@ void load_lines(char *line)
 	verfiy_line_c_f(line, "F ");
 	verfiy_line_c_f(line, "C ");
 }
-
 
 void verfiy_interior(char **av)
 {
@@ -265,7 +281,7 @@ void verfiy_interior(char **av)
 	init_cub()->data.fd = fd;
 	check_tabs(on_file(av[1]));
 	init_cub()->map.map = malloc(sizeof(char *) * (map_size(on_file(av[1])) + 1));
-	
+
 	while (i <= map_size(on_file(av[1])))
 	{
 		init_cub()->map.map[i] = NULL;
