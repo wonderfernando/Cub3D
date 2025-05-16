@@ -149,21 +149,32 @@ char *deci_orint(char *str, char *text, char *line)
 	return (tmp);
 }
 
-void check_duplicate_1(char *line, int val[])
+int is_valid_vetor(int vet[])
+{
+	if (vet[0] == -1 && vet[1] == -1 && vet[2] == -1)
+		return (0);
+	return (1);	
+}
+
+int check_duplicate_1(char *line, int val[], int aux)
 {
 	int i;
 	int count_c;
 
-	for (i = 0; i < 3; i++)
+	i = 0;
+	count_c = 0;
+	while (i < 3)
 	{
 		if (val[i] != -1)
 			count_c++;
+		i++;
 	}
-	if (count_c == 3)
+	if (count_c == 3 && aux == 0)
 	{
 		print_error("VALOR RGB DUPLICADO!", remove_newline(line));
 		free_line(line);
 	}
+	return (1);
 }
 
 
@@ -177,9 +188,9 @@ void verfiy_line_c_f(char *line, char *text)
 	if (ft_strncmp(str, text, 2) == 0)
 	{	
 		if (!ft_strncmp(str, "F ", 2))
-			check_duplicate_1(line, init_cub()->data.floor_color);
+			check_duplicate_1(line, init_cub()->data.floor_color, 0);
 		if (!ft_strncmp(str, "C ", 2))
-			check_duplicate_1(line, init_cub()->data.ceiling_color);
+			check_duplicate_1(line, init_cub()->data.ceiling_color, 0);
 		str += 2;
 		while (ft_isspace(*str))
 			str++;
@@ -282,7 +293,7 @@ int map_size(int fd)
 	init_cub()->map.width = max;
 	return i;
 }
-void check_resource()
+void check_resource(void)
 {
 	if (!init_cub()->data.north)
 		ft_error_exit("TEXTURA NORTE NÀO ENCONTRADA!", NULL);
@@ -292,7 +303,27 @@ void check_resource()
 		ft_error_exit("TEXTURA ESTE NÀO ENCONTRADA!", NULL);
 	if (!init_cub()->data.east)
 		ft_error_exit("TEXTURA OESTE NÀO ENCONTRADA!", NULL);
-	
+	if (!is_valid_vetor(init_cub()->data.floor_color))
+		ft_error_exit("VALORES PARA F (CHÃO) NÃO DECLARADOS!", NULL);
+	if (!is_valid_vetor(init_cub()->data.ceiling_color))
+		ft_error_exit("VALORES PARA C (CÉU) NÃO DECLARADOS!", NULL);
+}
+
+int check_order_map(void)
+{
+	if (!init_cub()->data.north)
+		return (0);
+	if (!init_cub()->data.south)
+		return (0);
+	if (!init_cub()->data.west)
+		return (0);
+	if (!init_cub()->data.east)
+		return (0);
+	if (!is_valid_vetor(init_cub()->data.floor_color))
+		return (0);
+	if (!is_valid_vetor(init_cub()->data.ceiling_color))
+		return (0);
+	return (1);
 }
 void load_lines(char *line)
 {
@@ -302,7 +333,6 @@ void load_lines(char *line)
 	verfiy_line(line, "EA ");
 	verfiy_line_c_f(line, "F ");
 	verfiy_line_c_f(line, "C ");
-
 }
 
 void verfiy_interior(char **av)
@@ -332,6 +362,11 @@ void verfiy_interior(char **av)
 		load_lines(line);
 		if (is_map_line(line))
 		{
+			if (check_order_map() == 0)
+			{
+				print_error("POSIÇÃO DO MAPA INVÁLIDO", line);
+				free_line(line);
+			}
 			tmp = ft_strdup(remove_newline(line));
 			str = ft_strnew_space(init_cub()->map.width - ft_strlen(tmp));
 			init_cub()->map.map[init_cub()->map.height] = ft_strjoin(tmp, str);
@@ -341,7 +376,14 @@ void verfiy_interior(char **av)
 		}
 		free(line);
 	}
+
 	check_resource();
 	close(fd);
+	if (init_cub()->map.height == 0)
+	{
+		print_error("MAPA VAZIO", NULL);
+		free_utils();
+		exit(1);
+	}
 	validate_map();
 }
