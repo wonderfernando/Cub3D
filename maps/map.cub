@@ -1,16 +1,14 @@
    NO                 textures/joao.xpm
 
-
 WE     ./textures/jesus.xpm
 
 EA   ./textures/maria.xpm
 
- F    255 ,248 ,220
+C 125, ,200
+ F    0 ,248, 
 SO   ./textures/pedronolasco.xpm
- F    255 ,248 ,220
 
-C 125,206,200
-
+ 
         1111111111111111111111111
         1000000001000001100000001
         1011000001000000000000001

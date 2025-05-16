@@ -40,7 +40,7 @@ void fill_rgb(int value, int i, char *text)
 		init_cub()->data.ceiling_color[i] = value;
 }
 
-int verfiy_number(char *str)
+int verfiy_number(char *str, char *text)
 {
 	int i;
 
@@ -53,12 +53,14 @@ int verfiy_number(char *str)
 			continue;
 		}
 		if (!ft_isdigit(str[i]))
-		{
-			print_error("VALORES RGB INVÁLIDOS!", str);
-			return (0);
-		}
+			return (print_error("VALORES RGB INVÁLIDOS!", text), 0);
 		i++;
 	}
+	i = 0;
+	while (str[i] == ' ')
+		i++;
+	if (str[i] == '\0')
+		return (print_error("VALORES RGB INVÁLIDOS!", text), 0);
 	return (1);
 }
 
@@ -96,10 +98,10 @@ int check_range_rgb(char **split, char *text)
 	i = 0;
 	while (split[i])
 	{
-		if (!verfiy_number(split[i]))
+		if (!verfiy_number(split[i], text))
 			return (0);
 		if ((ft_atoi(split[i]) < 0 || ft_atoi(split[i]) > 255))
-			return 0;
+			return (print_error("INTERVALO DE VALOR RGB ERRADO!",text), 0);
 		fill_rgb(ft_atoi(split[i]), i, text);
 		i++;
 	}
@@ -126,7 +128,6 @@ int verify_rgb(char *str, char *text)
 	if (!check_range_rgb(split, text))
 	{
 		free_split(split);
-		print_error("INTERVALO DE VALOR RGB ERRADO!", str);
 		return (0);
 	}
 	free_split(split);
@@ -150,24 +151,21 @@ char *deci_orint(char *str, char *text, char *line)
 
 void check_duplicate_1(char *line, int val[])
 {
-	int	i;
-	int count_c;
+	int i;
+	int count_c = 0;
 
-	i = 0;
-	count_c = 0;
-	while (i < 3)
+	for (i = 0; i < 3; i++)
 	{
-		if (val[i] > 0)
+		if (val[i] != -1)
 			count_c++;
-		i++;
 	}
-	if (count_c < 3)
+	if (count_c == 3)
 	{
 		print_error("VALOR RGB DUPLICADO!", remove_newline(line));
 		free_line(line);
 	}
-	
 }
+
 
 void verfiy_line_c_f(char *line, char *text)
 {
@@ -177,11 +175,11 @@ void verfiy_line_c_f(char *line, char *text)
 	while (ft_isspace(*str))
 		str++;
 	if (ft_strncmp(str, text, 2) == 0)
-	{
-		if (ft_strncmp(text, "C ", 2))
-			check_duplicate_1(line, init_cub()->data.ceiling_color);
-		if (ft_strncmp(text, "F ", 2))
+	{	
+		if (!ft_strncmp(str, "F ", 2))
 			check_duplicate_1(line, init_cub()->data.floor_color);
+		if (!ft_strncmp(str, "C ", 2))
+			check_duplicate_1(line, init_cub()->data.ceiling_color);
 		str += 2;
 		while (ft_isspace(*str))
 			str++;
@@ -306,7 +304,6 @@ void verfiy_interior(char **av)
 	init_cub()->data.fd = fd;
 	check_tabs(on_file(av[1]));
 	init_cub()->map.map = malloc(sizeof(char *) * (map_size(on_file(av[1])) + 1));
-
 	while (i <= map_size(on_file(av[1])))
 	{
 		init_cub()->map.map[i] = NULL;
