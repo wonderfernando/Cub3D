@@ -152,7 +152,7 @@ char *deci_orint(char *str, char *text, char *line)
 void check_duplicate_1(char *line, int val[])
 {
 	int i;
-	int count_c = 0;
+	int count_c;
 
 	for (i = 0; i < 3; i++)
 	{
@@ -282,7 +282,18 @@ int map_size(int fd)
 	init_cub()->map.width = max;
 	return i;
 }
-
+void check_resource()
+{
+	if (!init_cub()->data.north)
+		ft_error_exit("TEXTURA NORTE NÀO ENCONTRADA!", NULL);
+	if (!init_cub()->data.south)
+		ft_error_exit("TEXTURA SUL NÀO ENCONTRADA!", NULL);
+	if (!init_cub()->data.west)
+		ft_error_exit("TEXTURA ESTE NÀO ENCONTRADA!", NULL);
+	if (!init_cub()->data.east)
+		ft_error_exit("TEXTURA OESTE NÀO ENCONTRADA!", NULL);
+	
+}
 void load_lines(char *line)
 {
 	verfiy_line(line, "NO ");
@@ -291,6 +302,7 @@ void load_lines(char *line)
 	verfiy_line(line, "EA ");
 	verfiy_line_c_f(line, "F ");
 	verfiy_line_c_f(line, "C ");
+
 }
 
 void verfiy_interior(char **av)
@@ -329,6 +341,7 @@ void verfiy_interior(char **av)
 		}
 		free(line);
 	}
+	check_resource();
 	close(fd);
 	validate_map();
 }
