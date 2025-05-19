@@ -43,7 +43,7 @@ int main(int ac, char **av)
 	fill_RGB();
 	verfiy(ac, av);
 	verfiy_interior(av);
-	print_cub();
+	//print_cub();
 	i = 0;
 	while (init_cub()->map.map[i] != NULL)
 	{

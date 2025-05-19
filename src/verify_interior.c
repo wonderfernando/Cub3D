@@ -354,11 +354,19 @@ void verfiy_interior(char **av)
 	init_cub()->map.height = 0;
 	while ((line = get_next_line(fd)) != NULL)
 	{
-		if (line[0] == '\n')
+		if (ft_strncmp(line, "\0",1) == 0)
 		{
+			printf("BARRA N\n");
+		}
+		
+		if (line[0] == '\n' && init_cub()->map.height != 0)
+		{
+			printf("ERROR: MAPA INVÁLIDOR\n");
+		}
+	/* 	{
 			free(line);
 			continue;
-		}
+		} */
 		load_lines(line);
 		if (is_map_line(line))
 		{
