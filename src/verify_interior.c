@@ -1,9 +1,10 @@
 #include "cub3d.h"
 
-char *remove_newline(char *str)
+char	*remove_newline(char *str)
 {
-	int len = strlen(str);
+	int	len;
 
+	len = strlen(str);
 	if (len > 0 && str[len - 1] == '\n')
 	{
 		str[len - 1] = '\0';
@@ -11,9 +12,9 @@ char *remove_newline(char *str)
 	return (str);
 }
 
-void verify_path_textura(char *av, char *line)
+void	verify_path_textura(char *av, char *line)
 {
-	char **path;
+	char	**path;
 
 	path = ft_split(av, '.');
 	if (vetor_length(path) > 2)
@@ -32,7 +33,7 @@ void verify_path_textura(char *av, char *line)
 	close(on_file(av));
 }
 
-void fill_rgb(int value, int i, char *text)
+void	fill_rgb(int value, int i, char *text)
 {
 	if (ft_strncmp(text, "F ", 2) == 0)
 		init_cub()->data.floor_color[i] = value;
@@ -40,9 +41,9 @@ void fill_rgb(int value, int i, char *text)
 		init_cub()->data.ceiling_color[i] = value;
 }
 
-int verfiy_number(char *str, char *text)
+int	verfiy_number(char *str, char *text)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -64,11 +65,11 @@ int verfiy_number(char *str, char *text)
 	return (1);
 }
 
-int have_space_in_rgb(char **split)
+int	have_space_in_rgb(char **split)
 {
-	int i;
-	int found;
-	int j;
+	int	found;
+	int	i;
+	int	j;
 
 	found = 0;
 	i = 0;
@@ -91,9 +92,9 @@ int have_space_in_rgb(char **split)
 	return (0);
 }
 
-int check_range_rgb(char **split, char *text)
+int	check_range_rgb(char **split, char *text)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (split[i])
@@ -108,9 +109,9 @@ int check_range_rgb(char **split, char *text)
 	return (1);
 }
 
-int verify_rgb(char *str, char *text)
+int	verify_rgb(char *str, char *text)
 {
-	char **split;
+	char	**split;
 
 	split = ft_split(str, ',');
 	if (vetor_length(split) != 3 || count_char(str, ',') != 2)
@@ -134,10 +135,11 @@ int verify_rgb(char *str, char *text)
 	return (1);
 }
 
-char *deci_orint(char *str, char *text, char *line)
+char	*deci_orint(char *str, char *text, char *line)
 {
-	char *tmp = NULL;
+	char	*tmp;
 
+	tmp = NULL;
 	tmp = ft_strdup(remove_newline(str));
 	if (!tmp)
 	{
@@ -149,17 +151,17 @@ char *deci_orint(char *str, char *text, char *line)
 	return (tmp);
 }
 
-int is_valid_vetor(int vet[])
+int	is_valid_vetor(int vet[])
 {
 	if (vet[0] == -1 && vet[1] == -1 && vet[2] == -1)
 		return (0);
 	return (1);
 }
 
-int check_duplicate_1(char *line, int val[], int aux)
+int	check_duplicate_1(char *line, int val[], int aux)
 {
-	int i;
-	int count_c;
+	int	i;
+	int	count_c;
 
 	i = 0;
 	count_c = 0;
@@ -177,9 +179,9 @@ int check_duplicate_1(char *line, int val[], int aux)
 	return (1);
 }
 
-void verfiy_line_c_f(char *line, char *text)
+void	verfiy_line_c_f(char *line, char *text)
 {
-	char *str;
+	char	*str;
 
 	str = line;
 	while (ft_isspace(*str))
@@ -200,7 +202,7 @@ void verfiy_line_c_f(char *line, char *text)
 	}
 }
 
-void check_duplicate(char *str, char *text, char *line, char **orie)
+void	check_duplicate(char *str, char *text, char *line, char **orie)
 {
 	if (*orie)
 	{
@@ -210,9 +212,10 @@ void check_duplicate(char *str, char *text, char *line, char **orie)
 	else
 		*orie = deci_orint(str, text, line);
 }
-void verfiy_line(char *line, char *text)
+
+void	verfiy_line(char *line, char *text)
 {
-	char *str;
+	char	*str;
 
 	str = line;
 	while (ft_isspace(*str))
@@ -244,10 +247,10 @@ void verfiy_line(char *line, char *text)
 	}
 }
 
-void check_tabs(int fd)
+void	check_tabs(int fd)
 {
-	char *line;
-	int count_line;
+	char	*line;
+	int		count_line;
 
 	count_line = 0;
 	line = NULL;
@@ -272,13 +275,14 @@ void check_tabs(int fd)
 	close(fd);
 }
 
-int map_size(int fd)
+int	map_size(int fd)
 {
-	int i = 0;
-	char *line;
-	int max;
+	char	*line;
+	int		i;
+	int		max;
 
 	max = 0;
+	i = 0;
 	while ((line = get_next_line(fd)) != NULL)
 	{
 		if (is_map_line(line))
@@ -290,9 +294,10 @@ int map_size(int fd)
 		free(line);
 	}
 	init_cub()->map.width = max;
-	return i;
+	return (i);
 }
-void check_resource(void)
+
+void	check_resource(void)
 {
 	if (!init_cub()->data.north)
 		ft_error_exit("TEXTURA NORTE NÀO ENCONTRADA!", NULL);
@@ -308,7 +313,7 @@ void check_resource(void)
 		ft_error_exit("VALORES PARA C (CÉU) NÃO DECLARADOS!", NULL);
 }
 
-int check_order_map(void)
+int	check_order_map(void)
 {
 	if (!init_cub()->data.north)
 		return (0);
@@ -324,7 +329,8 @@ int check_order_map(void)
 		return (0);
 	return (1);
 }
-void load_lines(char *line)
+
+void	load_lines(char *line)
 {
 	verfiy_line(line, "NO ");
 	verfiy_line(line, "SO ");
@@ -334,9 +340,9 @@ void load_lines(char *line)
 	verfiy_line_c_f(line, "C ");
 }
 
-int line_empty(char *line)
+int	line_empty(char *line)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (line[0] == '\0')
@@ -400,3 +406,4 @@ void verfiy_interior(char **av)
 		ft_error_exit("MAPA VAZIO", NULL);
 	validate_map();
 }
+
