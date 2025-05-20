@@ -15,10 +15,11 @@ int is_map_line(const char *line)
 		return 0;
 	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "SO ", 3) == 0 ||
 		ft_strncmp(line, "WE ", 3) == 0 || ft_strncmp(line, "EA ", 3) == 0 ||
-		line[0] == 'F' || line[0] == 'C')
+		ft_strncmp(line, "F ", 2) == 0 || ft_strncmp(line, "C ", 2) == 0)
 	{
 		return 0;
 	}
+   
 	return 1;
 }
 

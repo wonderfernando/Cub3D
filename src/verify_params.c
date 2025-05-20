@@ -70,11 +70,11 @@ void verify_path_map(char **av)
 
     path = ft_split(av[1], '.');
     if (vetor_length(path) == 0)
-        error_path_map("ERROR: CAMINHO DE MAPA INVÁLIDO!\n", path);
+        error_path_map("ERROR: CAMINHO DE MAPA INVÁLIDO!", path);
     if (vetor_length(path) > 2)
-        error_path_map("ERROR: CAMINHO DE MAPA INVÁLIDO!\n", path);
+        error_path_map("ERROR: CAMINHO DE MAPA INVÁLIDO!", path);
     if (ft_strncmp(path[vetor_length(path) - 1], "cub", 3) != 0)
-        error_path_map("ERROR: EXTENSÃO INVÁLIDA!\n", path);
+        error_path_map("ERROR: EXTENSÃO INVÁLIDA!", path);
     free_split(path);
     close(on_file(av[1]));
 }

@@ -101,7 +101,7 @@ int check_range_rgb(char **split, char *text)
 		if (!verfiy_number(split[i], text))
 			return (0);
 		if ((ft_atoi(split[i]) < 0 || ft_atoi(split[i]) > 255))
-			return (print_error("INTERVALO DE VALOR RGB ERRADO!",text), 0);
+			return (print_error("INTERVALO DE VALOR RGB ERRADO!", text), 0);
 		fill_rgb(ft_atoi(split[i]), i, text);
 		i++;
 	}
@@ -153,7 +153,7 @@ int is_valid_vetor(int vet[])
 {
 	if (vet[0] == -1 && vet[1] == -1 && vet[2] == -1)
 		return (0);
-	return (1);	
+	return (1);
 }
 
 int check_duplicate_1(char *line, int val[], int aux)
@@ -177,7 +177,6 @@ int check_duplicate_1(char *line, int val[], int aux)
 	return (1);
 }
 
-
 void verfiy_line_c_f(char *line, char *text)
 {
 	char *str;
@@ -186,7 +185,7 @@ void verfiy_line_c_f(char *line, char *text)
 	while (ft_isspace(*str))
 		str++;
 	if (ft_strncmp(str, text, 2) == 0)
-	{	
+	{
 		if (!ft_strncmp(str, "F ", 2))
 			check_duplicate_1(line, init_cub()->data.floor_color, 0);
 		if (!ft_strncmp(str, "C ", 2))
@@ -335,15 +334,30 @@ void load_lines(char *line)
 	verfiy_line_c_f(line, "C ");
 }
 
+int line_empty(char *line)
+{
+	int i;
+
+	i = 0;
+	if (line[0] == '\0')
+		return (1);
+	while (ft_isspace(line[i]))
+		i++;
+	if (line[i] == '\0')
+		return (1);
+	return (0);
+}
+
 void verfiy_interior(char **av)
 {
-	int fd;
+	int check_empty_line;
 	char *line;
 	char *tmp;
 	char *str;
 	int i = 0;
-	fd = on_file(av[1]);
-	init_cub()->data.fd = fd;
+
+	check_empty_line = 0;
+	init_cub()->data.fd = on_file(av[1]);
 	check_tabs(on_file(av[1]));
 	init_cub()->map.map = malloc(sizeof(char *) * (map_size(on_file(av[1])) + 1));
 	while (i <= map_size(on_file(av[1])))
@@ -352,21 +366,11 @@ void verfiy_interior(char **av)
 		i++;
 	}
 	init_cub()->map.height = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	while ((line = get_next_line(init_cub()->data.fd)) != NULL)
 	{
-		if (ft_strncmp(line, "\0",1) == 0)
-		{
-			printf("BARRA N\n");
-		}
-		
-		if (line[0] == '\n' && init_cub()->map.height != 0)
-		{
-			printf("ERROR: MAPA INVÁLIDOR\n");
-		}
-	/* 	{
-			free(line);
-			continue;
-		} */
+
+		if (line_empty(line) && (init_cub()->map.height > 0))
+			check_empty_line++;
 		load_lines(line);
 		if (is_map_line(line))
 		{
@@ -375,6 +379,8 @@ void verfiy_interior(char **av)
 				print_error("POSIÇÃO DO MAPA INVÁLIDO", line);
 				free_line(line);
 			}
+			if (check_empty_line > 0)
+				ft_error_exit("MAPA INVÁLIDO, O MAPA NAO PODE ESTAR DIVIDO", NULL);
 			tmp = ft_strdup(remove_newline(line));
 			str = ft_strnew_space(init_cub()->map.width - ft_strlen(tmp));
 			init_cub()->map.map[init_cub()->map.height] = ft_strjoin(tmp, str);
@@ -384,14 +390,9 @@ void verfiy_interior(char **av)
 		}
 		free(line);
 	}
-
 	check_resource();
-	close(fd);
+	close(init_cub()->data.fd);
 	if (init_cub()->map.height == 0)
-	{
-		print_error("MAPA VAZIO", NULL);
-		free_utils();
-		exit(1);
-	}
+		ft_error_exit("MAPA VAZIO", NULL);
 	validate_map();
 }
