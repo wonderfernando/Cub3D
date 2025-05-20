@@ -354,8 +354,9 @@ void verfiy_interior(char **av)
 	char *line;
 	char *tmp;
 	char *str;
-	int i = 0;
+	int i;
 
+	i = 0;
 	check_empty_line = 0;
 	init_cub()->data.fd = on_file(av[1]);
 	check_tabs(on_file(av[1]));
@@ -380,7 +381,10 @@ void verfiy_interior(char **av)
 				free_line(line);
 			}
 			if (check_empty_line > 0)
-				ft_error_exit("MAPA INVÁLIDO, O MAPA NAO PODE ESTAR DIVIDO", NULL);
+			{
+				free(line);
+				ft_error_exit("MAPA INVÁLIDO, O MAPA NAO PODE ESTAR DIVIDO", NULL);	
+			}
 			tmp = ft_strdup(remove_newline(line));
 			str = ft_strnew_space(init_cub()->map.width - ft_strlen(tmp));
 			init_cub()->map.map[init_cub()->map.height] = ft_strjoin(tmp, str);

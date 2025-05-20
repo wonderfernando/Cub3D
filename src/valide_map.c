@@ -107,10 +107,7 @@ void validate_map(void)
     while (i < (init_cub()->map.height - 1))
     {
         if (!valid_begin_end_str(init_cub()->map.map[i]))
-        {
-            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO NO INICIO OU FIM DA STRING \n", init_cub()->map.map[i]);
-            exit(1);
-        }
+            ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO NO INICIO OU FIM DA STRING \n", init_cub()->map.map[i]);
         j = 0;
         if (!valid_caract_line(init_cub()->map.map[i]))
             ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO3 \n", init_cub()->map.map[i]);
@@ -121,7 +118,6 @@ void validate_map(void)
 
             j++;
         }
-
         i++;
     }
     is_valid_player(init_cub()->map.map);
