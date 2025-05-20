@@ -16,6 +16,15 @@ int valid_begin_end_line(char *str)
     }
     return (1);
 }
+int valid_begin_end_str(char *str)
+{
+    if ((str[0] != '1' && str[0] != ' '))
+        return (0);
+    if ((str[strlen(str) - 1] != '1' && str[strlen(str) - 1] != ' '))
+        return (0);
+    
+    return (1);
+}
 
 int is_player_caracter(char c)
 {
@@ -97,6 +106,11 @@ void validate_map(void)
         ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO2 \n", init_cub()->map.map[init_cub()->map.height - 1]);
     while (i < (init_cub()->map.height - 1))
     {
+        if (!valid_begin_end_str(init_cub()->map.map[i]))
+        {
+            print_error("MAPA INVÁLIDO, CARACTER NÃO VALIDO NO INICIO OU FIM DA STRING \n", init_cub()->map.map[i]);
+            exit(1);
+        }
         j = 0;
         if (!valid_caract_line(init_cub()->map.map[i]))
             ft_error_exit("MAPA INVÁLIDO, CARACTER NÃO VALIDO3 \n", init_cub()->map.map[i]);
@@ -104,8 +118,10 @@ void validate_map(void)
         {
             if (is_carcter_valid(init_cub()->map.map[i][j]))
                 verfiy_space(i, j);
+
             j++;
         }
+
         i++;
     }
     is_valid_player(init_cub()->map.map);
