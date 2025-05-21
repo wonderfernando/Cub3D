@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/21 11:54:40 by ferda-si          #+#    #+#             */
+/*   Updated: 2025/05/21 11:58:58 by ferda-si         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 int	count_char(const char *str, char c)
@@ -38,18 +50,6 @@ void	print_error(const char *message, char *filename)
 		printf("ERROR: %s: %s\n", filename, message);
 	else
 		printf("ERROR: %s\n", message);
-}
-
-void	print_cub(void)
-{
-	printf("NORTH: %s\n", init_cub()->data.north);
-	printf("SOUTH: %s\n", init_cub()->data.south);
-	printf("WEST: %s\n", init_cub()->data.west);
-	printf("EAST: %s\n", init_cub()->data.east);
-	printf("FLOOR COLOR: %d, %d, %d\n", init_cub()->data.floor_color[0], \
-		init_cub()->data.floor_color[1], init_cub()->data.floor_color[2]);
-	printf("CEILING COLOR: %d, %d, %d\n", init_cub()->data.ceiling_color[0], \
-		init_cub()->data.ceiling_color[1], init_cub()->data.ceiling_color[2]);
 }
 
 char	*ft_strnew_space(int size)

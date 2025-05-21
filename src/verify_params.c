@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   verify_params.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/21 10:45:05 by ferda-si          #+#    #+#             */
+/*   Updated: 2025/05/21 15:26:26 by ferda-si         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 void	verfiy(int ac, char **av)
@@ -18,43 +30,6 @@ int	vetor_length(char **vet)
 	while (vet[i] != NULL)
 		i++;
 	return (i);
-}
-
-int	on_file(char *filename)
-{
-	int	fd;
-
-	fd = open(filename, O_RDONLY);
-	if (fd == -1)
-	{
-		printf("ERROR: ARQUIVO NÃO ENCONTRADO!\n");
-		exit(1);
-	}
-	return (fd);
-}
-
-int	file_exists(char *filename)
-{
-	int	fd;
-
-	fd = open(filename, O_RDONLY);
-	if (fd == -1)
-		return (0);
-	close(fd);
-	return (1);
-}
-
-void	free_split(char **split)
-{
-	int	i;
-
-	i = 0;
-	while (split[i])
-	{
-		free(split[i]);
-		i++;
-	}
-	free(split);
 }
 
 void	error_path_map(char *str, char **path)
