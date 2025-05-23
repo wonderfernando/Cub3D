@@ -19,6 +19,16 @@
 # include <fcntl.h>
 # include <unistd.h>
 # include "../libft/libft.h"
+# include "../minilibx-linux/mlx.h"
+
+# define ESC 65307
+
+# define MAIS 65451
+# define MENUS 65453
+# define ESQUERDA 65361
+# define CIMA 65362
+# define DIREITA 65363
+# define BAIXO 65364
 
 typedef struct s_map
 {
@@ -38,10 +48,22 @@ typedef struct s_data
 	int		fd;
 }	t_data;
 
+typedef struct mlx
+{
+	void	*mlx;
+	void	*win;
+	void	*img;
+	char	*addr;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+}	t_mlx;
+
 typedef struct s_cub
 {
 	t_map	map;
 	t_data	data;
+	t_mlx	mlx;
 	char	*line;
 }	t_cub;
 
@@ -87,4 +109,13 @@ int		is_valid_vetor(int vet[]);
 int		valid_begin_end_line(char *str);
 void	check_tabs(int fd);
 int		map_size(int fd);
+void	print_dados(void);
+void	init_map_dados(int ac, char **av);
+void	init_rgb(void);
+
+/* mililibx */
+void    ft_ini_minilibx(void);
+int		free_mlx(void);
+int		key_hook(int keycode);
+int		mouse_hook(int key_code, int x, int y);
 #endif

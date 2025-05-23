@@ -23,11 +23,14 @@ FILES = src/check_map.c \
 		src/utils_map_three.c \
 		src/utils_four.c \
 		src/utils_five.c \
+		src/utils_six.c \
+		src/mlx.c \
 
 
 OBJS = $(FILES:src/%.c=objs/%.o)
 
 CFLAGS          = -Wall -Werror -Wextra
+MLXFLAGS = -L ./minilibx-linux -lmlx -Ilmlx -lXext -lX11 -lm
 NAME = cub3d
 
 LIBFT = ./libft/libft.a
@@ -39,7 +42,8 @@ all: $(NAME) $(OBJS)
 
 $(NAME): $(OBJS)
 	@$(MAKE) --no-print-directory -C ./libft
-	cc $(CFLAGS) -I headers $(OBJS) $(LIBFT) -o $(NAME)
+	@$(MAKE) --no-print-directory -C ./minilibx-linux
+	cc $(CFLAGS) -I headers $(OBJS) $(LIBFT) $(MLXFLAGS) -o $(NAME)
 
 $(OBJS_PATH)%.o: $(FILES_PATH)%.c
 	@mkdir -p objs
@@ -49,10 +53,12 @@ clean:
 	rm -f $(OBJS)
 	rm -rf $(OBJS_PATH)
 	@$(MAKE) clean -C ./libft
+	@$(MAKE) clean -C ./minilibx-linux
 
 fclean: clean
 	rm -f $(NAME)
 	rm -rf $(OBJS_PATH)
 	@$(MAKE) fclean -C ./libft
+	@$(MAKE) fclean -C ./minilibx-linux
 
 re: fclean clean all

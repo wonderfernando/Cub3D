@@ -4,6 +4,8 @@
         "libft.h": "c",
         "stdlib.h": "c",
         "unistd.h": "c",
-        "stdio.h": "c"
+        "stdio.h": "c",
+        "map": "c",
+        "format": "c"
     }
 }

@@ -49,19 +49,8 @@ void	init_rgb(void)
 
 int	main(int ac, char **av)
 {
-	int	i;
-
-	init_cub()->data.fd = -1;
-	init_rgb();
-	verfiy(ac, av);
-	verfiy_interior(av);
-	print_cub();
-	i = 0;
-	while (init_cub()->map.map[i] != NULL)
-	{
-		printf("%s\n", init_cub()->map.map[i]);
-		i++;
-	}
+	init_map_dados(ac, av);
+	ft_ini_minilibx();
 	free_utils();
 	return (0);
 }
