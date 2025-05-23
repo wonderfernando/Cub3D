@@ -4,19 +4,26 @@ int	my_mlx_pixel_put(int x, int y, int color)
 {
 	char	*dst;
 
-	dst = init_cub()->mlx.addr + (y * init_cub()->mlx.line_length + x
-			* (init_cub()->mlx.bits_per_pixel));
+	dst = init_cub()->mlx.addr + (y * init_cub()->mlx.line_length + x * (init_cub()->mlx.bits_per_pixel / 8));
 	*(unsigned int *)dst = color;
 	return (0);
 }
 
 void draw(int x, int y, int color)
 {
-	printf("eweeewewweew\n");
-    for (int i = 0; i < 10; i++) {
-        for (int j = 0; j < 10; j++) {
-            my_mlx_pixel_put(x + j, y + i, color);
+	int i;
+	int j;
+
+	i = 0;
+    while(i < 30)
+	{
+        j = 0;
+		while (j < 30)
+		{
+			my_mlx_pixel_put(x + j, y + i, color);
+			j++;
 		}
+		i++;
     }
 }
 
@@ -26,19 +33,31 @@ void render_map(void)
 	int y;
 
 	y = 0;
-    while (init_cub()->map.map[y]) {
+    while (y < init_cub()->map.height) {
 		x = 0;
-        while (init_cub()->map.map[y][x]) {
+        while (x < init_cub()->map.width) {
             if (init_cub()->map.map[y][x] == '1')
-                draw(x * 1920, y * 1080, 0xFFFFFF); // branco
+                draw(x * 30, y * 30, 0xFF0000);
             else if (init_cub()->map.map[y][x] == '0')
-                draw(x * 1920, y * 1080, 0x000000); // preto
-            else if (init_cub()->map.map[y][x] == 'N' || init_cub()->map.map[y][x] == 'S' || init_cub()->map.map[y][x] == 'E' || init_cub()->map.map[y][x] == 'W')
-                draw(x * 10, y * 10, 0xFF0000); // vermelho
+                draw(x * 30, y * 30, 0xFFFFFF);
+            else if (init_cub()->map.map[y][x] == 'N' || init_cub()->map.map[y][x] == 'S' || \
+				init_cub()->map.map[y][x] == 'E' || init_cub()->map.map[y][x] == 'W')
+                draw(x * 30, y * 30, 0x0000FF);
 				x++;
 		}
 		y++;
     }
+}
+
+void	render_frame(void)
+{
+	mlx_destroy_image(init_cub()->mlx.mlx, init_cub()->mlx.img);
+	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920, 1080);
+	init_cub()->mlx.addr = mlx_get_data_addr(init_cub()->mlx.img,
+		&init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian);
+
+	render_map();
+	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
 }
 
 int	key_hook(int keycode)
@@ -48,7 +67,7 @@ int	key_hook(int keycode)
 		free_mlx();
 	}
 	else
-		printf("%d\n", keycode);
+		render_frame();
 	return (0);
 }
 
@@ -82,12 +101,12 @@ void    ft_ini_minilibx(void)
 		perror("ERRO CRIANDO JANELA");
 		free_mlx();
 	}
-	/* init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920, 1080);
+	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920, 1080);
     init_cub()->mlx.addr = mlx_get_data_addr(init_cub()->mlx.img,
-        &init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian); */
+        &init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian);
 	print_dados();
-/* 	render_map();
-	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0); */
+ 	render_map();
+	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
 	mlx_key_hook(init_cub()->mlx.win, key_hook, NULL);
 	mlx_mouse_hook(init_cub()->mlx.win, mouse_hook, NULL);
 	mlx_loop(init_cub()->mlx.mlx);
