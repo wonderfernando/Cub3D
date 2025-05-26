@@ -42,7 +42,12 @@ void render_map(void)
                 draw(x * 30, y * 30, 0xFFFFFF);
             else if (init_cub()->map.map[y][x] == 'N' || init_cub()->map.map[y][x] == 'S' || \
 				init_cub()->map.map[y][x] == 'E' || init_cub()->map.map[y][x] == 'W')
-                draw(x * 30, y * 30, 0x0000FF);
+                {
+					init_cub()->map.player_x = x;
+					init_cub()->map.player_y= y;
+					init_cub()->map.orientation = init_cub()->map.map[y][x];
+					draw(x * 30, y * 30, 0x0000FF);
+				}
 				x++;
 		}
 		y++;
@@ -66,6 +71,35 @@ int	key_hook(int keycode)
 	{
 		free_mlx();
 	}
+	else if (keycode == DIREITA)
+	{
+		printf("DIREITA\n");
+		move_right();
+		render_frame();
+	}
+	else if (keycode == CIMA)
+	{
+		printf("CIMA\n");
+		//init_cub()->player.pos_y -= 10;
+		move_up();
+		render_frame();
+	}
+	else if (keycode == BAIXO)
+	{
+		printf("BAIXO\n");
+	//	init_cub()->player.pos_y += 10;
+		move_down();
+		render_frame();
+	}
+	else if (keycode == ESQUERDA)
+	{
+		printf("ESQUERDA\n");
+	//	init_cub()->player.pos_x -= 10;
+		move_left();
+		render_frame();
+		print_cub();
+	}
+
 	else
 		render_frame();
 	return (0);
@@ -95,13 +129,13 @@ int    free_mlx(void)
 void    ft_ini_minilibx(void)
 {
     init_cub()->mlx.mlx = mlx_init();
-	init_cub()->mlx.win = mlx_new_window(init_cub()->mlx.mlx, 1920, 1080, "Cub3D");
+	init_cub()->mlx.win = mlx_new_window(init_cub()->mlx.mlx, 1920 / 2, 1080 / 2, "Cub3D");
 	if (init_cub()->mlx.win == NULL)
 	{
 		perror("ERRO CRIANDO JANELA");
 		free_mlx();
 	}
-	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920, 1080);
+	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920 / 2, 1080 / 2);
     init_cub()->mlx.addr = mlx_get_data_addr(init_cub()->mlx.img,
         &init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian);
 	print_dados();

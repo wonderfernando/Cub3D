@@ -6,7 +6,7 @@
 /*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 17:23:55 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/05/21 17:30:47 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/05/26 15:25:16 by ferda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,22 @@
 
 # define MAIS 65451
 # define MENUS 65453
-# define ESQUERDA 65361
-# define CIMA 65362
-# define DIREITA 65363
-# define BAIXO 65364
-
+# define ESQUERDA 97
+# define CIMA 119
+# define DIREITA 100
+# define BAIXO 115
+/*  30 = A
+31 = S
+32 = D
+17 = W */
 typedef struct s_map
 {
 	char	**map;
 	int		width;
 	int		height;
+	int		player_x;
+	int		player_y;
+	char	orientation;
 }	t_map;
 
 typedef struct s_data
@@ -68,6 +74,7 @@ typedef struct s_cub
 }	t_cub;
 
 t_cub	*init_cub(void);
+
 void	free_split(char **split);
 void	verfiy(int ac, char **av);
 void	verify_path_map(char **av);
@@ -118,4 +125,8 @@ void    ft_ini_minilibx(void);
 int		free_mlx(void);
 int		key_hook(int keycode);
 int		mouse_hook(int key_code, int x, int y);
+void move_right();
+void move_left();
+void move_up();
+void move_down();
 #endif
