@@ -15,10 +15,10 @@ void draw(int x, int y, int color)
 	int j;
 
 	i = 0;
-    while(i < 30)
+    while(i < init_cub()->map.tile_size)
 	{
         j = 0;
-		while (j < 30)
+		while (j < init_cub()->map.tile_size)
 		{
 			my_mlx_pixel_put(x + j, y + i, color);
 			j++;
@@ -31,22 +31,28 @@ void render_map(void)
 {
     int x;
 	int y;
+	int map_w = init_cub()->map.width;
+	int map_h = init_cub()->map.height;
+
+	int tile_w = (1920 / 2) / map_w;
+	int tile_h = (1080  / 2) / map_h;
+	init_cub()->map.tile_size = tile_w < tile_h ? tile_w : tile_h;
 
 	y = 0;
     while (y < init_cub()->map.height) {
 		x = 0;
         while (x < init_cub()->map.width) {
             if (init_cub()->map.map[y][x] == '1')
-                draw(x * 30, y * 30, 0xFF0000);
+                draw(x * init_cub()->map.tile_size, y * init_cub()->map.tile_size, 0xFF0000);
             else if (init_cub()->map.map[y][x] == '0')
-                draw(x * 30, y * 30, 0xFFFFFF);
-            else if (init_cub()->map.map[y][x] == 'N' || init_cub()->map.map[y][x] == 'S' || \
+                draw(x * init_cub()->map.tile_size, y * init_cub()->map.tile_size, 0xFFFFFF);
+           else if (init_cub()->map.map[y][x] == 'N' || init_cub()->map.map[y][x] == 'S' || \
 				init_cub()->map.map[y][x] == 'E' || init_cub()->map.map[y][x] == 'W')
                 {
 					init_cub()->map.player_x = x;
 					init_cub()->map.player_y= y;
 					init_cub()->map.orientation = init_cub()->map.map[y][x];
-					draw(x * 30, y * 30, 0x0000FF);
+					//draw(x * 30, y * 30, 0x0000FF);
 				}
 				x++;
 		}
@@ -54,14 +60,26 @@ void render_map(void)
     }
 }
 
+void render_player(void)
+{
+	int x;
+	int y;
+
+	x = init_cub()->map.player_x * init_cub()->map.tile_size;
+	y = init_cub()->map.player_y * init_cub()->map.tile_size;
+	draw(x, y, 0x0000FF);
+
+}
+
 void	render_frame(void)
 {
 	mlx_destroy_image(init_cub()->mlx.mlx, init_cub()->mlx.img);
-	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920, 1080);
+	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, 1920 / 2, 1080 / 2);
 	init_cub()->mlx.addr = mlx_get_data_addr(init_cub()->mlx.img,
 		&init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian);
 
 	render_map();
+	render_player();
 	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
 }
 
@@ -74,6 +92,7 @@ int	key_hook(int keycode)
 	else if (keycode == DIREITA)
 	{
 		printf("DIREITA\n");
+		init_cub()->map.player_x += 1;
 		move_right();
 		render_frame();
 	}

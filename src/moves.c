@@ -15,7 +15,7 @@
 void move_right()
 {
 	init_cub()->map.map[init_cub()->map.player_y][init_cub()->map.player_x] = '0';
-	init_cub()->map.player_x++;
+	//init_cub()->map.player_x++;
 	init_cub()->map.map[init_cub()->map.player_y][init_cub()->map.player_x] = init_cub()->map.orientation;
 }
 
