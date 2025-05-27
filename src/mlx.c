@@ -52,7 +52,8 @@ void render_map(void)
 					init_cub()->map.player_x = x;
 					init_cub()->map.player_y= y;
 					init_cub()->map.orientation = init_cub()->map.map[y][x];
-					//draw(x * 30, y * 30, 0x0000FF);
+					init_cub()->map.map[y][x] = '0'; // Remove player from map
+					draw(x * init_cub()->map.tile_size, y * init_cub()->map.tile_size, 0xFFFFFF);
 				}
 				x++;
 		}
@@ -91,34 +92,24 @@ int	key_hook(int keycode)
 	}
 	else if (keycode == DIREITA)
 	{
-		printf("DIREITA\n");
-		init_cub()->map.player_x += 1;
-		move_right();
+		get_corner_player(init_cub()->map.player_x + 1, init_cub()->map.player_y);
 		render_frame();
 	}
 	else if (keycode == CIMA)
 	{
-		printf("CIMA\n");
-		//init_cub()->player.pos_y -= 10;
-		move_up();
+		get_corner_player(init_cub()->map.player_x, init_cub()->map.player_y - 1);
 		render_frame();
 	}
 	else if (keycode == BAIXO)
 	{
-		printf("BAIXO\n");
-	//	init_cub()->player.pos_y += 10;
-		move_down();
+		get_corner_player(init_cub()->map.player_x, init_cub()->map.player_y + 1);
 		render_frame();
 	}
 	else if (keycode == ESQUERDA)
 	{
-		printf("ESQUERDA\n");
-	//	init_cub()->player.pos_x -= 10;
-		move_left();
+		get_corner_player(init_cub()->map.player_x - 1, init_cub()->map.player_y);
 		render_frame();
-		print_cub();
 	}
-
 	else
 		render_frame();
 	return (0);
@@ -134,6 +125,8 @@ int	mouse_hook(int key_code, int x, int y)
 
 int    free_mlx(void)
 {
+	if (init_cub()->mlx.img != NULL)
+        mlx_destroy_image(init_cub()->mlx.mlx, init_cub()->mlx.img);
     if (init_cub()->mlx.win != NULL)
         mlx_destroy_window(init_cub()->mlx.mlx, init_cub()->mlx.win);
     if (init_cub()->mlx.mlx != NULL)
@@ -162,5 +155,6 @@ void    ft_ini_minilibx(void)
 	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
 	mlx_key_hook(init_cub()->mlx.win, key_hook, NULL);
 	mlx_mouse_hook(init_cub()->mlx.win, mouse_hook, NULL);
+	mlx_hook(init_cub()->mlx.win, 17, 0, free_mlx, NULL);
 	mlx_loop(init_cub()->mlx.mlx);
 }

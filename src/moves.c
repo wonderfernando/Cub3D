@@ -12,6 +12,26 @@
 
 #include "cub3d.h"
 
+int	is_collision(int x, int y)
+{
+	if (x < 0 || y < 0 || y >= init_cub()->map.height || x >= init_cub()->map.width)
+		return (1);
+	if (init_cub()->map.map[y][x] == '1')
+		return (1);
+	return (0);
+}
+
+
+void get_corner_player(int x, int y)
+{
+	if (!is_collision(x, y))
+	{
+		init_cub()->map.player_x = x;
+		init_cub()->map.player_y = y;
+	}
+}
+
+/* 
 void move_right()
 {
 	init_cub()->map.map[init_cub()->map.player_y][init_cub()->map.player_x] = '0';
@@ -39,3 +59,4 @@ void move_down()
 	init_cub()->map.player_y++;
 	init_cub()->map.map[init_cub()->map.player_y][init_cub()->map.player_x] = init_cub()->map.orientation;
 }
+ */

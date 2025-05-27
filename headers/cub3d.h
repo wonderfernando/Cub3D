@@ -41,6 +41,7 @@ typedef struct s_map
 	int		player_x;
 	int		player_y;
 	char	orientation;
+	int		tile_size;
 }	t_map;
 
 typedef struct s_data
@@ -129,4 +130,6 @@ void move_right();
 void move_left();
 void move_up();
 void move_down();
+int	is_collision(int x, int y);
+void get_corner_player(int x, int y);
 #endif

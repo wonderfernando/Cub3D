@@ -25,8 +25,6 @@ FILES = src/check_map.c \
 		src/utils_five.c \
 		src/utils_six.c \
 		src/mlx.c \
-		headers/cub3d.h \
-		headers/get_next_line.h \
 		src/moves.c \
 
 
