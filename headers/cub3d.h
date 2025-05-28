@@ -18,6 +18,7 @@
 # include <stdlib.h>
 # include <fcntl.h>
 # include <unistd.h>
+# include <math.h>
 # include "../libft/libft.h"
 # include "../minilibx-linux/mlx.h"
 
@@ -29,6 +30,8 @@
 # define CIMA 119
 # define DIREITA 100
 # define BAIXO 115
+# define MOVE_SPEED 4.0
+
 /*  30 = A
 31 = S
 32 = D
@@ -43,6 +46,17 @@ typedef struct s_map
 	char	orientation;
 	int		tile_size;
 }	t_map;
+
+typedef struct s_player
+{
+	int		x;
+	int		y;
+	double	angle; // Player angle in radians
+	double	dir_x; // Direction vector X
+	double	dir_y; // Direction vector Y
+	double	plane_x; // Camera plane X
+	double	plane_y; // Camera plane Y
+}	t_player;
 
 typedef struct s_data
 {
@@ -70,6 +84,7 @@ typedef struct s_cub
 {
 	t_map	map;
 	t_data	data;
+	t_player	player;
 	t_mlx	mlx;
 	char	*line;
 }	t_cub;
@@ -132,4 +147,10 @@ void move_up();
 void move_down();
 int	is_collision(int x, int y);
 void get_corner_player(int x, int y);
+void	bresenham(int x0, int y0, int x1, int y1, int color);
+void	my_mlx_pixel_put(int x, int y, int color);
+void draw_player(int x, int y, int color);
+void render_player_old(int x, int y,int color);
+void render_player(void);
+void move_player(double dx, double dy);
 #endif
