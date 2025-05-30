@@ -21,16 +21,20 @@
 # include <math.h>
 # include "../libft/libft.h"
 # include "../minilibx-linux/mlx.h"
+# include <stdbool.h>
 
 # define ESC 65307
 
-# define MAIS 65451
-# define MENUS 65453
+# define MAIS 65363
+# define MENUS 65361
 # define ESQUERDA 97
 # define CIMA 119
 # define DIREITA 100
 # define BAIXO 115
 # define MOVE_SPEED 4.0
+# define WIDTH 1920 / 2
+# define HEIGHT 1080 / 2
+# define DEBUG_MODE 1
 
 /*  30 = A
 31 = S
@@ -49,13 +53,20 @@ typedef struct s_map
 
 typedef struct s_player
 {
-	int		x;
-	int		y;
+	double		x;
+	double		y;
 	double	angle; // Player angle in radians
 	double	dir_x; // Direction vector X
 	double	dir_y; // Direction vector Y
 	double	plane_x; // Camera plane X
 	double	plane_y; // Camera plane Y
+	bool key_up;
+    bool key_down;
+    bool key_left;
+    bool key_right;
+
+    bool left_rotate;
+    bool right_rotate;
 }	t_player;
 
 typedef struct s_data
@@ -137,6 +148,10 @@ void	init_map_dados(int ac, char **av);
 void	init_rgb(void);
 
 /* mililibx */
+void init_player();
+void init_player2();
+int key_press(int keycode);
+int key_release(int keycode);
 void    ft_ini_minilibx(void);
 int		free_mlx(void);
 int		key_hook(int keycode);
@@ -145,12 +160,11 @@ void move_right();
 void move_left();
 void move_up();
 void move_down();
-int	is_collision(int x, int y);
-void get_corner_player(int x, int y);
+int	is_collision(double x, double y);
+void get_corner_player(double x, double y);
 void	bresenham(int x0, int y0, int x1, int y1, int color);
 void	my_mlx_pixel_put(int x, int y, int color);
-void draw_player(int x, int y, int color);
-void render_player_old(int x, int y,int color);
-void render_player(void);
+void draw_player(double x, double y, int color);
+void render_player(int color);
 void move_player(double dx, double dy);
 #endif

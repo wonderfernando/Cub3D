@@ -54,12 +54,10 @@ clean:
 	rm -f $(OBJS)
 	rm -rf $(OBJS_PATH)
 	@$(MAKE) clean -C ./libft
-	@$(MAKE) clean -C ./minilibx-linux
 
 fclean: clean
 	rm -f $(NAME)
 	rm -rf $(OBJS_PATH)
 	@$(MAKE) fclean -C ./libft
-	@$(MAKE) fclean -C ./minilibx-linux
 
 re: fclean clean all
