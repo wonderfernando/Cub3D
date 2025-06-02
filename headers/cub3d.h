@@ -34,7 +34,7 @@
 # define MOVE_SPEED 4.0
 # define WIDTH 1920 / 2
 # define HEIGHT 1080 / 2
-# define DEBUG_MODE 1
+# define DEBUG_MODE 0
 
 /*  30 = A
 31 = S
@@ -64,9 +64,10 @@ typedef struct s_player
     bool key_down;
     bool key_left;
     bool key_right;
-
+	int wall_x;
     bool left_rotate;
     bool right_rotate;
+	int side;
 }	t_player;
 
 typedef struct s_data
@@ -91,6 +92,17 @@ typedef struct mlx
 	int		endian;
 }	t_mlx;
 
+typedef struct s_img
+{
+    void *img;
+    char *addr;
+    int bits_per_pixel;
+    int line_length;
+    int endian;
+	int width;
+	int height;
+} t_img;
+
 typedef struct s_cub
 {
 	t_map	map;
@@ -98,7 +110,12 @@ typedef struct s_cub
 	t_player	player;
 	t_mlx	mlx;
 	char	*line;
+	t_img	img_north;
+	t_img	img_south;
+	t_img	img_west;
+	t_img	img_east;
 }	t_cub;
+
 
 t_cub	*init_cub(void);
 
@@ -161,10 +178,16 @@ void move_left();
 void move_up();
 void move_down();
 int	is_collision(double x, double y);
+int is_collision_pixel(double x, double y);
 void get_corner_player(double x, double y);
 void	bresenham(int x0, int y0, int x1, int y1, int color);
 void	my_mlx_pixel_put(int x, int y, int color);
 void draw_player(double x, double y, int color);
 void render_player(int color);
-void move_player(double dx, double dy);
+void move_player(void);
+void clean_window(void);
+int convert_to_hex(int rgb[]);
+int get_texture_pixel(t_img *texture, int x, int y);
+int calc_pixel_texture(int start, int end, t_img *texture);
+void init_texture(void);
 #endif

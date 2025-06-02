@@ -4,6 +4,8 @@ void	my_mlx_pixel_put(int x, int y, int color)
 {
 	char	*dst;
 
+	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
+		return ;
 	dst = init_cub()->mlx.addr + (y * init_cub()->mlx.line_length + x * (init_cub()->mlx.bits_per_pixel / 8));
 	*(unsigned int *)dst = color;
 }
@@ -142,6 +144,7 @@ double distance(double x, double y){
 
 void draw_line(double start_x, int i)
 {
+	int c = 0;
 	if (DEBUG_MODE)
 		(void) i;
 	double ray_x = init_cub()->player.x;
@@ -153,15 +156,39 @@ void draw_line(double start_x, int i)
 		ray_x += cos(start_x);
 		ray_y += sin(start_x);
 	}
-	/* double dist = distance(ray_x - init_cub()->player.x, ray_y - init_cub()->player.y);
+	double dist = distance(ray_x - init_cub()->player.x, ray_y - init_cub()->player.y);
 	double height = (init_cub()->map.tile_size / dist) * (WIDTH / 2);
 	int start_y = (HEIGHT - height) / 2;
 	int end = start_y + height;
+	while (c < start_y)
+	{
+		my_mlx_pixel_put(i, c, convert_to_hex(init_cub()->data.ceiling_color));
+		c++;
+	}
 	while (start_y < end)
 	{
-		my_mlx_pixel_put(i, start_y, 0x00FF00);
+		if (init_cub()->player.side == 0)
+		{
+			if (ray_x - init_cub()->player.x > 0)
+				my_mlx_pixel_put(i, start_y, calc_pixel_texture(start_y, end, &init_cub()->img_east));
+			else
+				my_mlx_pixel_put(i, start_y, calc_pixel_texture(start_y, end, &init_cub()->img_west));
+		}
+		else
+		{
+			if (ray_y - init_cub()->player.y > 0)
+				my_mlx_pixel_put(i, start_y, calc_pixel_texture(start_y, end, &init_cub()->img_south));
+			else
+				my_mlx_pixel_put(i, start_y, calc_pixel_texture(start_y, end, &init_cub()->img_north));
+		}
 		start_y++;
-	} */
+	}
+	c = end;
+	while (c < HEIGHT)
+	{
+		my_mlx_pixel_put(i, c, convert_to_hex(init_cub()->data.floor_color));
+		c++;
+	}
 
 }
 
@@ -178,6 +205,7 @@ void	render_frame(void)
 		new_render_map();
 		render_player(0x0000FF);
 	}
+	clean_window();
 	double fraction = M_PI / 3 / (WIDTH);
     double start_x = init_cub()->player.angle - M_PI / 6;
     int i = 0;
@@ -192,16 +220,16 @@ void	render_frame(void)
 
 int	key_hook(int keycode)
 {
-	  int speed = 3;
-    double angle_speed = 0.05;
+	int speed = 1;
+    double angle_speed = 0.03;
     double cos_angle = cos(init_cub()->player.angle);
     double sin_angle = sin(init_cub()->player.angle);
 
-    if (keycode == MENUS)
+    if (keycode == init_cub()->player.right_rotate)
     {
 		init_cub()->player.angle -= angle_speed;
 	}
-    if (keycode == MAIS)
+    if (keycode == init_cub()->player.left_rotate)
 	{
         init_cub()->player.angle += angle_speed;
 	}
@@ -209,32 +237,24 @@ int	key_hook(int keycode)
 		init_cub()->player.angle -= 2 * M_PI;
 	if (init_cub()->player.angle < 0)
 		init_cub()->player.angle += 2 * M_PI;
-	if (keycode == ESC)
-	{
-		free_mlx();
-	}
-	else if (keycode == DIREITA)
-	{
-		get_corner_player(init_cub()->player.x - sin_angle * speed, init_cub()->player.y + cos_angle * speed);
-		render_frame();
-	}
-	else if (keycode == ESQUERDA)
-	{
-		get_corner_player(init_cub()->player.x + sin_angle * speed, init_cub()->player.y - cos_angle * speed);
-		render_frame();
-	}
-	else if (keycode == CIMA)
-	{
+
+	if (init_cub()->player.key_up)
+    {
 		get_corner_player(init_cub()->player.x + cos_angle * speed, init_cub()->player.y + sin_angle * speed);
-		render_frame();
-	}
-	else if (keycode == BAIXO)
-	{
+    }
+    if (init_cub()->player.key_down)
+    {
 		get_corner_player(init_cub()->player.x - cos_angle * speed, init_cub()->player.y - sin_angle * speed);
-		render_frame();
-	}
-	else
-		render_frame();
+    }
+    if (init_cub()->player.key_left)
+    {
+        get_corner_player(init_cub()->player.x + sin_angle * speed, init_cub()->player.y - cos_angle * speed);
+    }
+    if (init_cub()->player.key_right)
+    {
+		get_corner_player(init_cub()->player.x - sin_angle * speed, init_cub()->player.y + cos_angle * speed);
+    }
+	render_frame();
 	return (0);
 }
 
@@ -261,6 +281,7 @@ int    free_mlx(void)
     exit(1);
 	return (0);
 }
+
 void    ft_ini_minilibx(void)
 {
     init_cub()->mlx.mlx = mlx_init();
@@ -270,14 +291,17 @@ void    ft_ini_minilibx(void)
 		perror("ERRO CRIANDO JANELA");
 		free_mlx();
 	}
+	init_player2();
+	init_texture();
 	init_cub()->mlx.img = mlx_new_image(init_cub()->mlx.mlx, WIDTH, HEIGHT);
     init_cub()->mlx.addr = mlx_get_data_addr(init_cub()->mlx.img,
         &init_cub()->mlx.bits_per_pixel, &init_cub()->mlx.line_length, &init_cub()->mlx.endian);
 	print_dados();
  	render_map();
 	mlx_put_image_to_window(init_cub()->mlx.mlx, init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
-	mlx_key_hook(init_cub()->mlx.win, key_hook, NULL);
-	mlx_mouse_hook(init_cub()->mlx.win, mouse_hook, NULL);
+	mlx_loop_hook(init_cub()->mlx.mlx, key_hook, NULL);
 	mlx_hook(init_cub()->mlx.win, 17, 0, free_mlx, NULL);
+	mlx_hook(init_cub()->mlx.win, 2, 1L<<0, key_press, NULL);
+	mlx_hook(init_cub()->mlx.win, 3, 1L<<1, key_release, NULL);
 	mlx_loop(init_cub()->mlx.mlx);
 }
