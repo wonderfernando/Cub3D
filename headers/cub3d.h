@@ -60,14 +60,16 @@ typedef struct s_player
 	double	dir_y; // Direction vector Y
 	double	plane_x; // Camera plane X
 	double	plane_y; // Camera plane Y
-	bool key_up;
-    bool key_down;
-    bool key_left;
-    bool key_right;
-	int wall_x;
-    bool left_rotate;
-    bool right_rotate;
-	int side;
+	double	map_x;
+	double	map_y;
+	double	wall_x;
+	bool	key_up;
+	bool	key_down;
+	bool	key_left;
+	bool	key_right;
+	bool	left_rotate;
+	bool	right_rotate;
+	int		side;
 }	t_player;
 
 typedef struct s_data
@@ -115,6 +117,13 @@ typedef struct s_cub
 	t_img	img_west;
 	t_img	img_east;
 }	t_cub;
+
+typedef struct s_hit {
+	double x;         // Coordenada X do ponto de colisão
+	double y;         // Coordenada Y do ponto de colisão
+	double distance;  // Distância do jogador até o ponto de colisão
+	int found;        // Flag indicando se a colisão foi encontrada
+} t_hit;
 
 
 t_cub	*init_cub(void);
@@ -188,6 +197,6 @@ void move_player(void);
 void clean_window(void);
 int convert_to_hex(int rgb[]);
 int get_texture_pixel(t_img *texture, int x, int y);
-int calc_pixel_texture(int start, int end, t_img *texture);
+int calc_pixel_texture(int i, int start, int end, t_img *texture);
 void init_texture(void);
 #endif

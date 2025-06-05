@@ -1,10 +1,10 @@
-NO textures/test/north.xpm
-SO textures/test/south.xpm
-WE textures/test/west.xpm
-EA textures/test/east.xpm
+NO textures/norte1.xpm
+SO textures/sul1.xpm
+WE textures/oeste1.xpm
+EA textures/este1.xpm
 
-F 20,20,20
-C 200,200,200
+F 204,102,51
+C 192,192,192
 
 111
 1N1

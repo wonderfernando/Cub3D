@@ -1,26 +1,14 @@
+   NO                 ./textures/norte2.xpm
 
 
+WE     ./textures/oeste2.xpm
 
+EA   ./textures/este2.xpm
 
+SO   ./textures/sul2.xpm
 
-
-
-
-NO textures/test/north.xpm
-
-
-
-
-
-
-
-
-SO textures/test/south.xpm
-                        WE textures/test/west.xpm
-        EA textures/test/east.xpm            
-
-        F 20,           20,             20
-C 200,          200,200
+        F 210,180,140
+C 75,0,130
 
 11111
 10001

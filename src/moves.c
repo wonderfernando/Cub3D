@@ -120,16 +120,11 @@ int	is_collision(double x, double y)
 {
 	int new_x = (int)(x / init_cub()->map.tile_size);
 	int new_y = (int)(y / init_cub()->map.tile_size);
+	
 	if (new_x < 0 || new_y < 0 || new_y >= init_cub()->map.height || new_x >= init_cub()->map.width)
 		return (1);
 	if (init_cub()->map.map[new_y][new_x] == '1')
 	{
-		init_cub()->player.wall_x = new_x;
-		if (x < y)
-			init_cub()->player.side = 0;  // Colisão no eixo X (Leste/Oeste)
-		else
-			init_cub()->player.side = 1;  // Colisão no eixo Y (Norte/Sul)
-
 		return (1);
 	}
 	return (0);
@@ -237,13 +232,22 @@ void move_player(void)
     }
 }
 
-int proporcao(int start, int end, int height)
+int proporcao(int start, int y, int end, int height)
 {
-	return ((start * height) / end);
+	if (end == 0) return 0;
+	int t_y = (int)((y - start) * height / (end - start));
+	if (t_y > height)
+		t_y = height - 1;
+	return (t_y);
 }
-int calc_pixel_texture(int start, int end, t_img *texture)
+
+int calc_pixel_texture(int start, int i, int end, t_img *texture)
 {
-	return (get_texture_pixel(texture, init_cub()->player.wall_x % init_cub()->map.tile_size, proporcao(start, end, texture->height)));
+	int por = proporcao(start, i, end, texture->height);
+	double x = (init_cub()->player.wall_x * texture->width) / init_cub()->map.tile_size;
+	if (x > texture->width)
+		x = texture->width - 1;
+	return (get_texture_pixel(texture, x, por));
 }
 
 void init_texture(void)
