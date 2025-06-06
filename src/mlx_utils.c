@@ -6,7 +6,7 @@
 /*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/06 11:46:08 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/06/06 11:47:05 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/06/06 15:28:57 by ferda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@ void get_corner_player(double x, double y)
 
 	if (!is_collision_pixel(x, y))
 	{
-		if (DEBUG_MODE)
-			render_player(0xFFFFFF); // Cor do jogador
 		init_cub()->player.x = x;
 		init_cub()->player.y = y;
 	}

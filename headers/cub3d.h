@@ -6,7 +6,7 @@
 /*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 17:23:55 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/06/06 12:11:34 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/06/06 16:29:17 by ferda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 # define MOVE_SPEED 4.0
 # define WIDTH 1920 / 2
 # define HEIGHT 1080 / 2
-# define DEBUG_MODE 0
+# define DEBUG_MODE 1
 
 /*  30 = A
 31 = S
@@ -70,6 +70,7 @@ typedef struct s_player
 	bool	left_rotate;
 	bool	right_rotate;
 	int		side;
+	int		prev_x;
 }	t_player;
 
 typedef struct s_data
@@ -212,4 +213,5 @@ void move_down(float cos_angle, float sin_angle, int speed);
 void move_right(float cos_angle, float sin_angle, int speed);
 void move_left(float cos_angle, float sin_angle, int speed);
 int proporcao(int start, int y, int end, int height);
+void	move_press(float cos_angle, float sin_angle, int speed);
 #endif
