@@ -6,7 +6,7 @@
 /*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 17:23:55 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/05/26 15:25:16 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/06/06 12:11:34 by ferda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -172,7 +172,7 @@ int		map_size(int fd);
 void	print_dados(void);
 void	init_map_dados(int ac, char **av);
 void	init_rgb(void);
-
+void	free_texture(void);
 /* mililibx */
 void init_player();
 void init_player2();
@@ -182,10 +182,7 @@ void    ft_ini_minilibx(void);
 int		free_mlx(void);
 int		key_hook(int keycode);
 int		mouse_hook(int key_code, int x, int y);
-void move_right();
-void move_left();
-void move_up();
-void move_down();
+;
 int	is_collision(double x, double y);
 int is_collision_pixel(double x, double y);
 void get_corner_player(double x, double y);
@@ -199,4 +196,20 @@ int convert_to_hex(int rgb[]);
 int get_texture_pixel(t_img *texture, int x, int y);
 int calc_pixel_texture(int i, int start, int end, t_img *texture);
 void init_texture(void);
+double calc_distance(double x1, double y1, double x2, double y2);
+void cast_horizontal(double angle, t_hit *hit);
+void cast_vertical(double angle, t_hit *hit);
+double calculate_angle(char oriet);
+double distance(double x, double y);
+void new_render_map(void);
+void render_map(void);
+void	render_frame(void);
+void set_player_position(int x, int y);
+void draw(int x, int y, int color);
+bool in_map_bounds(double ray_x, double ray_y);
+void move_up(float cos_angle, float sin_angle, int speed);
+void move_down(float cos_angle, float sin_angle, int speed);
+void move_right(float cos_angle, float sin_angle, int speed);
+void move_left(float cos_angle, float sin_angle, int speed);
+int proporcao(int start, int y, int end, int height);
 #endif

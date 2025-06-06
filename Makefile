@@ -6,7 +6,7 @@
 #    By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/08 17:40:26 by ferda-si          #+#    #+#              #
-#    Updated: 2025/05/26 15:21:36 by ferda-si         ###   ########.fr        #
+#    Updated: 2025/06/06 11:58:12 by ferda-si         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,6 +26,14 @@ FILES = src/check_map.c \
 		src/utils_six.c \
 		src/mlx.c \
 		src/moves.c \
+		src/render_funcs_two.c \
+		src/render_funcs.c \
+		src/calc.c \
+		src/mlx_two.c \
+		src/mlx_utils.c \
+		src/calc_two.c \
+		src/moving.c \
+		
 
 
 OBJS = $(FILES:src/%.c=objs/%.o)
