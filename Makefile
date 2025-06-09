@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+         #
+#    By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/08 17:40:26 by ferda-si          #+#    #+#              #
-#    Updated: 2025/06/06 11:58:12 by ferda-si         ###   ########.fr        #
+#    Updated: 2025/06/09 14:43:00 by cgouveia         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,6 +29,7 @@ FILES = src/check_map.c \
 		src/render_funcs_two.c \
 		src/render_funcs.c \
 		src/calc.c \
+		src/calc_one.c \
 		src/mlx_two.c \
 		src/mlx_utils.c \
 		src/calc_two.c \
