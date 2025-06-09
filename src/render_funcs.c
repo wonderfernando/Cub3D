@@ -6,7 +6,7 @@
 /*   By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/06 10:56:01 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/06/09 16:34:43 by cgouveia         ###   ########.fr       */
+/*   Updated: 2025/06/09 16:39:20 by cgouveia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,17 @@ void	render_map(void)
 int	ft_textura(int start_y, int y, int end_y, int dec)
 {
 	if (dec == 1)
-		return (calc_pixel_texture(start_y, y, end_y, &init_cub()->img_west));
+		return (calc_pixel_texture(start_y, y, \
+		end_y, &init_cub()->img_west));
 	if (dec == 2)
-		return (calc_pixel_texture(start_y, y, end_y, &init_cub()->img_east));
+		return (calc_pixel_texture(start_y, y, \
+		end_y, &init_cub()->img_east));
 	if (dec == 3)
-		return (calc_pixel_texture (start_y, y, end_y, &init_cub()->img_south));
+		return (calc_pixel_texture (start_y, y, \
+		end_y, &init_cub()->img_south));
 	if (dec == 4)
-		return (calc_pixel_texture(start_y, y, end_y, &init_cub()->img_north));
+		return (calc_pixel_texture(start_y, y, \
+		end_y, &init_cub()->img_north));
 	return (0);
 }
 
@@ -100,55 +104,9 @@ void	render_sides(double start_x, int i, double dist)
 	start_y = (HEIGHT - line_height) / 2;
 	y = 0;
 	while (y < start_y)
-		my_mlx_pixel_put(i, y++, convert_to_hex(init_cub()->data.ceiling_color));
+		my_mlx_pixel_put(i, y++, \
+			convert_to_hex(init_cub()->data.ceiling_color));
 	render_side(start_x, &y, line_height, i);
 	while (y < HEIGHT)
 		my_mlx_pixel_put(i, y++, convert_to_hex(init_cub()->data.floor_color));
-}
-
-void draw_line(double start_x, int i)
-{
-	t_hit h_hit;
-	t_hit v_hit;
-	double dist;
-
-	cast_horizontal(start_x, &h_hit);
-	cast_vertical(start_x, &v_hit);
-	if (!v_hit.found || (h_hit.found && h_hit.distance < v_hit.distance))
-	{
-		dist = h_hit.distance;
-		init_cub()->player.wall_x = fmod(h_hit.x, init_cub()->map.tile_size);
-		init_cub()->player.side = 1;
-	}
-	else
-	{
-		dist = v_hit.distance;
-		init_cub()->player.wall_x = fmod(v_hit.y, init_cub()->map.tile_size);
-		init_cub()->player.side = 0;
-	}
-	render_sides(start_x, i, dist);
-}
-
-void render_frame(void)
-{
-	double fraction;
-	double start_x;
-	int i;
-
-	fraction = M_PI / 3 / (WIDTH);
-	start_x = init_cub()->player.angle - M_PI / 6;
-	i = 0;
-	clean_window();
-	while (i < (WIDTH))
-	{
-		draw_line(start_x, i);
-		start_x += fraction;
-		if (start_x > 2 * M_PI)
-			start_x -= 2 * M_PI;
-		if (start_x < 0)
-			start_x += 2 * M_PI;
-		i++;
-	}
-	mlx_put_image_to_window(init_cub()->mlx.mlx,\
-		init_cub()->mlx.win, init_cub()->mlx.img, 0, 0);
 }

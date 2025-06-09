@@ -6,7 +6,7 @@
 #    By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/08 17:40:26 by ferda-si          #+#    #+#              #
-#    Updated: 2025/06/09 14:43:00 by cgouveia         ###   ########.fr        #
+#    Updated: 2025/06/09 16:40:37 by cgouveia         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,6 @@ FILES = src/check_map.c \
 		src/mlx_two.c \
 		src/mlx_utils.c \
 		src/calc_two.c \
-		src/moving.c \
 		
 
 
