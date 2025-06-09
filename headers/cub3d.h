@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 17:23:55 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/06/09 16:06:03 by cgouveia         ###   ########.fr       */
+/*   Updated: 2025/06/09 16:27:03 by ferda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,6 +174,7 @@ void	print_dados(void);
 void	init_map_dados(int ac, char **av);
 void	init_rgb(void);
 void	free_texture(void);
+void	render_sides(double start_x, int i, double dist);
 /* mililibx */
 void init_player();
 void init_player2();
