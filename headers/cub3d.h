@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 17:23:55 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/06/06 16:29:17 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/06/09 16:06:03 by cgouveia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,11 @@ typedef struct s_player
 {
 	double		x;
 	double		y;
-	double	angle; // Player angle in radians
-	double	dir_x; // Direction vector X
-	double	dir_y; // Direction vector Y
-	double	plane_x; // Camera plane X
-	double	plane_y; // Camera plane Y
+	double	angle;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 	double	map_x;
 	double	map_y;
 	double	wall_x;
@@ -97,13 +97,13 @@ typedef struct mlx
 
 typedef struct s_img
 {
-    void *img;
-    char *addr;
-    int bits_per_pixel;
-    int line_length;
-    int endian;
-	int width;
-	int height;
+    void	*img;
+    char	*addr;
+    int		bits_per_pixel;
+    int		line_length;
+    int		endian;
+    int		width;
+    int		height;
 } t_img;
 
 typedef struct s_cub
@@ -214,4 +214,6 @@ void move_right(float cos_angle, float sin_angle, int speed);
 void move_left(float cos_angle, float sin_angle, int speed);
 int proporcao(int start, int y, int end, int height);
 void	move_press(float cos_angle, float sin_angle, int speed);
+double	calculate_angle(char oriet);
+double	calc_distance(double x1, double y1, double x2, double y2);
 #endif
