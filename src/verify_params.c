@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   verify_params.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferda-si <ferda-si@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cgouveia <cgouveia@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/21 10:45:05 by ferda-si          #+#    #+#             */
-/*   Updated: 2025/05/21 15:26:26 by ferda-si         ###   ########.fr       */
+/*   Updated: 2025/06/13 20:13:56 by cgouveia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ void	verify_path_map(char **av)
 	if (vetor_length(path) > 2)
 		error_path_map("ERROR: CAMINHO DE MAPA INVÁLIDO!", path);
 	if (ft_strncmp(path[vetor_length(path) - 1], "cub", 3) != 0)
+		error_path_map("ERROR: EXTENSÃO INVÁLIDA!", path);
+	if (vetor_length(path) == 1)
 		error_path_map("ERROR: EXTENSÃO INVÁLIDA!", path);
 	free_split(path);
 	close(on_file(av[1]));
