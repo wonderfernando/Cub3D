@@ -40,7 +40,7 @@ OBJS = $(FILES:src/%.c=objs/%.o)
 
 CFLAGS          = -Wall -Werror -Wextra
 MLXFLAGS = -L ./minilibx-linux -lmlx -Ilmlx -lXext -lX11 -lm
-NAME = Cub3d
+NAME = Cub3D
 
 LIBFT = ./libft/libft.a
 
